@@ -1,0 +1,8 @@
+@import '@fontsource-variable/mona-sans';
+@import './base.css';
+@import './ripple.css';
+@import './accents.css';
+@import './shell.css';
+@import './controls.css';
+@import './home.css';
+@import './page.css';

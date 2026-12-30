@@ -1,0 +1,48 @@
+.xe_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 14px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 120ms ease;
+}
+
+.xe_btn:hover {
+  background: color-mix(in srgb, var(--panel-2) 88%, #fff 12%);
+}
+
+.xe_btn--accent {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 650;
+}
+
+.xe_btn--accent:hover {
+  background: color-mix(in srgb, var(--accent) 90%, #fff 10%);
+}
+
+.xe_btn--quiet {
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.xe_btn--quiet:hover {
+  color: var(--text);
+}
+
+.xe_btn--small {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.xe_label {
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+}

@@ -1,0 +1,160 @@
+.xe_hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 12fr);
+  gap: 36px;
+  align-items: start;
+  padding: 36px 0;
+}
+
+.xe_hero__title {
+  margin: 0 0 24px;
+  font-size: 30px;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.xe_hero__lead {
+  margin: 0 0 26px;
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.xe_hero__platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.xe_platform {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 14px;
+}
+
+.xe_platform.xe_btn--accent {
+  grid-column: span 2;
+}
+
+.xe_platform strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.xe_platform span:not([aria-hidden]) {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.xe_hero__note {
+  margin: 0;
+  color: var(--text-dim);
+}
+
+.xe_screen {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.xe_screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: xe_screen-in 240ms ease-out;
+}
+
+@keyframes xe_screen-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.xe_screens {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.xe_screens__item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.xe_screens__item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0.7;
+  transition: opacity 120ms ease, border-color 120ms ease;
+}
+
+.xe_screens__item:hover img,
+.xe_screens__item--active img {
+  opacity: 1;
+}
+
+.xe_screens__item--active img {
+  border-color: var(--accent-text);
+}
+
+.xe_screens__item--active .xe_label {
+  color: var(--text);
+}
+
+.xe_home__note {
+  margin: 0;
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .xe_hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .xe_hero {
+    gap: 28px;
+    padding: 28px 0;
+  }
+
+  .xe_hero__title {
+    font-size: 26px;
+  }
+
+  .xe_platform {
+    padding: 10px;
+  }
+
+  .xe_platform span:not([aria-hidden]) {
+    font-size: 11px;
+  }
+
+  .xe_screens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

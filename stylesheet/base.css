@@ -1,0 +1,115 @@
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4a29c2;
+}
+
+@property --accent-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(74, 41, 194, 0.22);
+}
+
+@property --accent-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #9b82f3;
+}
+
+@property --accent-bright {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #6d4aef;
+}
+
+@property --accent-wash {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(74, 41, 194, 0.14);
+}
+
+:root {
+  --bg: color-mix(in srgb, #05070d 88%, var(--accent) 12%);
+  --panel: color-mix(in srgb, #0a0d15 85%, var(--accent) 15%);
+  --panel-2: color-mix(in srgb, #171d2a 74%, var(--accent) 26%);
+  --border: color-mix(in srgb, #3c4658 62%, var(--accent) 38%);
+  --line: color-mix(in srgb, var(--border) 45%, transparent);
+  --text: #ffffff;
+  --text-dim: color-mix(in srgb, #b7c0d1 76%, var(--accent) 24%);
+  --accent: #4a29c2;
+  --accent-soft: rgba(74, 41, 194, 0.22);
+  --accent-text: #9b82f3;
+  --accent-bright: #6d4aef;
+  --accent-wash: rgba(74, 41, 194, 0.14);
+  --nav-height: 60px;
+  transition:
+    --accent 600ms ease,
+    --accent-soft 600ms ease,
+    --accent-text 600ms ease,
+    --accent-bright 600ms ease,
+    --accent-wash 600ms ease;
+  scroll-padding-top: calc(var(--nav-height) + 20px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Mona Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+a:not([class]) {
+  color: var(--accent-text);
+  font-weight: 650;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 120ms ease, opacity 120ms ease;
+}
+
+a:not([class]):hover {
+  border-bottom-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--panel-2);
+  border-radius: 99px;
+  border: 2px solid var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  :root {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
