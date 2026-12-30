@@ -24,13 +24,13 @@
 
 .xe_page__subheading {
   margin: 24px 0 10px;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .xe_page__text {
-  max-width: 68ch;
   margin: 0 0 16px;
   color: var(--text-dim);
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -177,8 +177,23 @@
 }
 
 @media (max-width: 720px) {
+  .xe_page {
+    padding: 28px 0 32px;
+  }
+
+  .xe_page__title {
+    margin-bottom: 20px;
+    font-size: 26px;
+  }
+
+  .xe_page__section {
+    margin-bottom: 32px;
+  }
+
   .xe_entry {
     grid-template-columns: minmax(0, 1fr);
+    padding: 14px 0;
+    overflow-wrap: anywhere;
   }
 
   .xe_hotkeys tr {
@@ -191,5 +206,13 @@
     display: block;
     width: auto;
     padding: 3px 0;
+  }
+
+  .xe_hotkeys__chord {
+    padding: 2px 0;
+  }
+
+  .xe_hotkeys th {
+    white-space: normal;
   }
 }

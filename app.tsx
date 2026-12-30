@@ -4,6 +4,7 @@ import { LogoIcon } from './components/icons';
 import { NavBar } from './components/nav_bar';
 import { usePageTitle } from './hooks/page_title';
 import { useScrollToHash } from './hooks/scroll_to_hash';
+import { AboutPage } from './pages/about';
 import { DownloadPage } from './pages/download';
 import { FaqPage } from './pages/faq';
 import { FeaturesPage } from './pages/features';
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/hotkeys" element={<HotkeysPage />} />
           <Route path="/faq" element={<FaqPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

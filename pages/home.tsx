@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ScreenViewer } from '../components/screen_viewer';
 import { APP_URL } from '../utils/links';
@@ -6,6 +6,10 @@ import { SCREENS, screenThumbPath } from '../utils/screens';
 
 export function HomePage() {
   const [active, setActive] = useState(SCREENS[0]);
+
+  useEffect(() => () => {
+    delete document.documentElement.dataset.accent;
+  }, []);
 
   const show = (screen: (typeof SCREENS)[number]) => {
     setActive(screen);

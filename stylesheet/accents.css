@@ -1,31 +1,40 @@
 :root[data-accent='home'] {
-  --accent: #2f817f;
-  --accent-soft: rgba(47, 129, 127, 0.22);
-  --accent-text: #7fd4cf;
-  --accent-bright: #3fa5a2;
-  --accent-wash: rgba(47, 129, 127, 0.14);
+  --accent-base: #5167a0;
+  --accent-soft: rgba(81, 103, 160, 0.22);
+  --accent-text: #93a9e3;
+  --accent-bright: #6b84c6;
+  --accent-wash: rgba(81, 103, 160, 0.14);
 }
 
-:root[data-accent='fullscreen'] {
-  --accent: #7d6d12;
-  --accent-soft: rgba(125, 109, 18, 0.22);
-  --accent-text: #f5e135;
-  --accent-bright: #a8931c;
-  --accent-wash: rgba(125, 109, 18, 0.14);
+:root[data-accent='fullscreen'],
+:root[data-accent='albums'] {
+  --accent-base: #9c4545;
+  --accent-soft: rgba(156, 69, 69, 0.22);
+  --accent-text: #e08585;
+  --accent-bright: #c46363;
+  --accent-wash: rgba(156, 69, 69, 0.14);
+}
+
+:root[data-accent='lyrics'] {
+  --accent-base: #66792f;
+  --accent-soft: rgba(102, 121, 47, 0.22);
+  --accent-text: #c2dc80;
+  --accent-bright: #a9c463;
+  --accent-wash: rgba(102, 121, 47, 0.14);
 }
 
 :root[data-accent='lyrics_share'] {
-  --accent: #337c4e;
-  --accent-soft: rgba(51, 124, 78, 0.22);
-  --accent-text: #7ed39b;
-  --accent-bright: #45a368;
-  --accent-wash: rgba(51, 124, 78, 0.14);
+  --accent-base: #34577b;
+  --accent-soft: rgba(52, 87, 123, 0.22);
+  --accent-text: #7fb0e4;
+  --accent-bright: #4f7fb0;
+  --accent-wash: rgba(52, 87, 123, 0.14);
 }
 
 :root[data-accent='playlist'] {
-  --accent: #0b7a99;
-  --accent-soft: rgba(11, 122, 153, 0.22);
-  --accent-text: #6fcdea;
-  --accent-bright: #1a9fc4;
-  --accent-wash: rgba(11, 122, 153, 0.14);
+  --accent-base: #18661b;
+  --accent-soft: rgba(24, 102, 27, 0.22);
+  --accent-text: #47e247;
+  --accent-bright: #2b9a2f;
+  --accent-wash: rgba(24, 102, 27, 0.14);
 }

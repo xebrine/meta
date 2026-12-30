@@ -36,6 +36,18 @@ export const ExternalLinkIcon = (p: IconProps) => (
   </Svg>
 );
 
+export const CloseIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
+  </Svg>
+);
+
+export const MenuIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
+  </Svg>
+);
+
 export const UpIcon = (p: IconProps) => (
   <Svg {...p}>
     <path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z" />

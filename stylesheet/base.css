@@ -35,17 +35,19 @@
   --border: color-mix(in srgb, #3c4658 62%, var(--accent) 38%);
   --line: color-mix(in srgb, var(--border) 45%, transparent);
   --text: #ffffff;
-  --text-dim: color-mix(in srgb, #b7c0d1 76%, var(--accent) 24%);
-  --accent: #4a29c2;
+  --text-dim: color-mix(in srgb, #b7c0d1 76%, var(--accent-base) 24%);
+  --accent-base: #4a29c2;
+  --accent: var(--accent-base);
   --accent-soft: rgba(74, 41, 194, 0.22);
   --accent-text: #9b82f3;
   --accent-bright: #6d4aef;
   --accent-wash: rgba(74, 41, 194, 0.14);
   --nav-height: 60px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   transition:
     --accent 600ms ease,
     --accent-soft 600ms ease,
-    --accent-text 600ms ease,
     --accent-bright 600ms ease,
     --accent-wash 600ms ease;
   scroll-padding-top: calc(var(--nav-height) + 20px);
@@ -84,7 +86,7 @@ a:not([class]) {
   font-weight: 650;
   text-decoration: none;
   border-bottom: 1px solid transparent;
-  transition: border-color 120ms ease, opacity 120ms ease;
+  transition: color 600ms ease, border-color 120ms ease, opacity 120ms ease;
 }
 
 a:not([class]):hover {

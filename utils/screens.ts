@@ -22,11 +22,25 @@ export const SCREENS: Screen[] = [
     height: 1080
   },
   {
+    id: 'lyrics',
+    label: 'Lyrics',
+    alt: 'The lyrics page, with the current line being highlighted word by word',
+    width: 1920,
+    height: 1080
+  },
+  {
     id: 'lyrics_share',
     label: 'Lyrics sharer',
-    alt: 'The lyrics image creator, with six selected lines and a preview',
-    width: 1712,
-    height: 826
+    alt: 'The lyrics image creator, with four selected lines and a preview',
+    width: 1920,
+    height: 1080
+  },
+  {
+    id: 'albums',
+    label: 'Albums',
+    alt: 'The albums page, showing a grid of album covers',
+    width: 1920,
+    height: 1080
   },
   {
     id: 'playlist',

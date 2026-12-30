@@ -82,7 +82,7 @@
 
 .xe_screens {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
   padding: 24px 0;
   border-top: 1px solid var(--line);
@@ -134,6 +134,10 @@
   .xe_hero {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .xe_screens {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 560px) {
@@ -146,15 +150,20 @@
     font-size: 26px;
   }
 
-  .xe_platform {
-    padding: 10px;
+  .xe_hero__platforms {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 
-  .xe_platform span:not([aria-hidden]) {
-    font-size: 11px;
+  .xe_platform.xe_btn--accent {
+    grid-column: auto;
   }
 
   .xe_screens {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .xe_home__note {
+    font-size: 16px;
   }
 }
