@@ -1,5 +1,4 @@
 import { DownloadIcon, ExternalLinkIcon } from '../components/icons';
-import { usePageTitle } from '../hooks/page_title';
 import { APP_URL } from '../utils/links';
 
 const VERSION = '3.0.1';
@@ -45,8 +44,6 @@ function DownloadList({ items }: { items: Download[] }) {
 }
 
 export function DownloadPage() {
-  usePageTitle('Download');
-
   return (
     <div className="xe_page xe_page--narrow">
       <h1 className="xe_page__title">Download</h1>

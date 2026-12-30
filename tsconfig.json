@@ -15,5 +15,5 @@
     "useDefineForClassFields": true,
     "types": ["vite/client"]
   },
-  "include": ["main.tsx", "app.tsx", "vite-env.d.ts", "components", "hooks", "pages", "utils"]
+  "include": ["main.tsx", "app.tsx", "vite-env.d.ts", "components", "hooks", "pages", "server", "utils"]
 }

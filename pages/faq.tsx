@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { EntryList, type Entry } from '../components/entry_list';
-import { usePageTitle } from '../hooks/page_title';
 import { REPO_URL, VOXITY_URL } from '../utils/links';
 
 const QUESTIONS: Entry[] = [
@@ -65,8 +64,6 @@ const QUESTIONS: Entry[] = [
 ];
 
 export function FaqPage() {
-  usePageTitle('FAQ');
-
   return (
     <div className="xe_page">
       <h1 className="xe_page__title">FAQ</h1>

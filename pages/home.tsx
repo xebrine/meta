@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ScreenViewer } from '../components/screen_viewer';
-import { usePageTitle } from '../hooks/page_title';
 import { APP_URL } from '../utils/links';
 import { SCREENS, screenThumbPath } from '../utils/screens';
 
 export function HomePage() {
   const [active, setActive] = useState(SCREENS[0]);
-  usePageTitle("Xebrine: what are you listening to today?");
 
   const show = (screen: (typeof SCREENS)[number]) => {
     setActive(screen);

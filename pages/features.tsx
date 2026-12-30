@@ -1,11 +1,8 @@
 import { EntryList } from '../components/entry_list';
 import { UpIcon } from '../components/icons';
-import { usePageTitle } from '../hooks/page_title';
 import { FEATURE_GROUPS } from './feature_groups';
 
 export function FeaturesPage() {
-  usePageTitle('Features');
-
   return (
     <div className="xe_page">
       <h1 className="xe_page__title">Features</h1>

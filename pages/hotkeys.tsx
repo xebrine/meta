@@ -1,5 +1,3 @@
-import { usePageTitle } from '../hooks/page_title';
-
 const HOTKEYS: { chords: string[][]; action: string }[] = [
   { chords: [['Space'], ['K']], action: 'Play / pause' },
   { chords: [['F']], action: 'Toggle the fullscreen player' },
@@ -27,8 +25,6 @@ const HOTKEYS: { chords: string[][]; action: string }[] = [
 ];
 
 export function HotkeysPage() {
-  usePageTitle('Hotkeys');
-
   return (
     <div className="xe_page xe_page--narrow">
       <h1 className="xe_page__title">Hotkeys</h1>

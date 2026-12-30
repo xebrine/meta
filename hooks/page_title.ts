@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { get_page_meta } from '../utils/page_meta';
 
-const SUFFIX = 'Xebrine';
-
-export function usePageTitle(page?: string) {
-  const title = page ? `${page} / ${SUFFIX}` : SUFFIX;
+export function usePageTitle() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    document.title = title;
-  }, [title]);
+    document.title = get_page_meta(pathname).title;
+  }, [pathname]);
 }

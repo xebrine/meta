@@ -8,8 +8,8 @@
   "scripts": {
     "dev": "vite",
     "types": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "build": "tsc --noEmit && vite build && vite build --ssr server/worker.ts",
+    "preview": "wrangler dev",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
