@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { APP_URL, ORG_URL, REPO_URL } from '../utils/links';
+import { APP_URL, ORG_URL } from '../utils/links';
 import { CloseIcon, ExternalLinkIcon, LogoIcon, MenuIcon } from './icons';
 
 const PAGES = [
