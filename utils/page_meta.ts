@@ -8,14 +8,14 @@ interface PageMeta {
 }
 
 const HOME_DESCRIPTION =
-  'Xebrine is a heavy-duty music player for massive local libraries, power users, and extremely long listening sessions';
+  'Xebrine ("zeh-brine") is a highly customizable power-user desktop-focused PWA music and radio player designed for larger collections and long listening sessions';
 
 const PAGES: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Xebrine', description: HOME_DESCRIPTION },
+  '/': { title: 'Xebrine: plays music.', description: HOME_DESCRIPTION },
   '/features': { title: 'Features / Xebrine', description: 'Everything Xebrine can do' },
   '/download': {
     title: 'Download / Xebrine',
-    description: 'Open Xebrine in your browser, or download it for Linux and Windows'
+    description: 'Download Xebrine for Linux and Windows or open it in your browser'
   },
   '/hotkeys': { title: 'Hotkeys / Xebrine', description: 'The keyboard shortcuts in Xebrine' },
   '/faq': { title: 'FAQ / Xebrine', description: 'Questions about Xebrine, answered' },
