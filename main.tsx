@@ -18,7 +18,7 @@ const removeButtonRipples = installButtonRipples();
 if (import.meta.hot) import.meta.hot.dispose(removeButtonRipples);
 
 hydrateRoot(
-  document.getElementById('xebrine')!,
+  document.getElementById('react-root')!,
   <StrictMode>
     <BrowserRouter>
       <App pages={pages} />
