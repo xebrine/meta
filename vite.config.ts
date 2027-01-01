@@ -1,6 +1,24 @@
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+
+const output_dir = 'webrine/meta';
+const vendor_pattern = /\/node_modules\/(?!(?:cookie|set-cookie-parser|react-router-dom)\/)([^/]+)\//;
+const runtime_pattern = /^\0(?:commonjsHelpers|vite\/preload-helper)\.js$/;
+const entry_pattern = /^main\.tsx$/;
+const bundle_pattern = /^app\.tsx$/;
+const source_pattern = /^(?!\.\.\/|node_modules\/|\0)(.+)\.(?:[jt]sx?|json)$/;
+
+const chunk_name = (id: string) => {
+  const vendor = id.match(vendor_pattern);
+  if (vendor) return `vendor.${vendor[1].replace('@', '')}`;
+  if (runtime_pattern.test(id)) return 'runtime';
+  const source_path = path.relative(import.meta.dirname, id.split('?')[0]).replaceAll(path.sep, '/');
+  const source = source_path.match(source_pattern);
+  if (!source || entry_pattern.test(source_path)) return;
+  return `${bundle_pattern.test(source_path) ? 'bundle' : 'ondemand'}.${source[1].replaceAll('/', '.')}`;
+};
 
 function dev_ssr(): Plugin {
   return {
@@ -42,18 +60,17 @@ export default defineConfig(({ isSsrBuild }) => ({
       }
     : {
         outDir: 'dist/public',
+        assetsDir: output_dir,
         cssMinify: false,
         rollupOptions: {
           output: {
             hashCharacters: 'hex',
-            entryFileNames: 'i/xebrine/scripts/[name]_[hash].js',
-            chunkFileNames: 'i/xebrine/modules/xe_[name]_[hash].js',
-            assetFileNames(assetInfo) {
-              const name = assetInfo.names?.[0] ?? '';
-              if (name.endsWith('.css')) return 'i/xebrine/css/meta_[hash][extname]';
-              const stem = name.replace(/\.[^./]+$/, '') || 'asset';
-              return `assets/${stem}_[hash][extname]`;
-            }
+            entryFileNames: `${output_dir}/bundle.main.[hash:15].js`,
+            chunkFileNames: `${output_dir}/[name].[hash:15].js`,
+            assetFileNames: ({ names }) =>
+              `${output_dir}/${names[0]?.endsWith('.css') ? 'bundle.main' : '[name]'}.[hash:15][extname]`,
+            onlyExplicitManualChunks: true,
+            manualChunks: chunk_name
           }
         }
       }

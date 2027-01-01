@@ -1,7 +1,24 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
-import App from '../app';
+import App, { type Pages } from '../app';
+import { AboutPage } from '../pages/about';
+import { DownloadPage } from '../pages/download';
+import { FaqPage } from '../pages/faq';
+import { FeaturesPage } from '../pages/features';
+import { HomePage } from '../pages/home';
+import { HotkeysPage } from '../pages/hotkeys';
+import { NotFoundPage } from '../pages/not_found';
 import { get_page_meta } from '../utils/page_meta';
+
+const pages: Pages = {
+  home: HomePage,
+  features: FeaturesPage,
+  download: DownloadPage,
+  hotkeys: HotkeysPage,
+  faq: FaqPage,
+  about: AboutPage,
+  not_found: NotFoundPage
+};
 
 function escape_html(value: string): string {
   return value
@@ -20,7 +37,7 @@ export function render_page(template: string, url: URL): { html: string; status:
     canonical: escape_html(meta.canonical),
     app_html: renderToString(
       <StaticRouter location={pathname + url.search}>
-        <App />
+        <App pages={pages} />
       </StaticRouter>
     )
   };
